@@ -145,16 +145,6 @@
               autocomplete="nickname"
             >
 
-            <label for="instagram">Instagram</label>
-            <input
-              id="instagram"
-              name="instagram"
-              type="text"
-              placeholder="@usuario"
-              maxlength="30"
-              autocomplete="username"
-            >
-
             <label for="topic">Formato del encuentro</label>
             <select id="topic" name="topic">
               <option value="music">Duelo de canto</option>
@@ -175,13 +165,58 @@
       </div>
     </section>
 
+    <section class="content-section" aria-labelledby="live-title">
+      <div class="section-header">
+        <h2 id="live-title">Versus en vivo</h2>
+        <p>Escoge qué encuentro quieres ver en el escenario.</p>
+      </div>
+
+      <div class="panel match-list">
+        <div class="match-list-heading">
+          <span class="live-indicator"><span aria-hidden="true"></span> EN VIVO</span>
+          <span class="muted">Encuentros de demostración</span>
+        </div>
+
+        <div class="match-table-wrap">
+          <table class="match-table">
+            <thead>
+              <tr>
+                <th scope="col">Versus</th>
+                <th scope="col">Formato</th>
+                <th scope="col">Estado</th>
+                <th scope="col"><span class="visually-hidden">Acción</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Versus"><strong>Luna</strong><span class="table-versus">VS</span><strong>Nox</strong></td>
+                <td data-label="Formato">Duelo de canto</td>
+                <td data-label="Estado"><span class="live-indicator"><span aria-hidden="true"></span> En vivo</span></td>
+                <td class="match-action">
+                  <button class="secondary watch-match" type="button" data-format="music" aria-pressed="true" aria-label="Ver el VS de Luna contra Nox">Ver VS</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Versus"><strong>Nova</strong><span class="table-versus">VS</span><strong>Pixel</strong></td>
+                <td data-label="Formato">VS de arte visual</td>
+                <td data-label="Estado"><span class="live-indicator"><span aria-hidden="true"></span> En vivo</span></td>
+                <td class="match-action">
+                  <button class="secondary watch-match" type="button" data-format="art" aria-pressed="false" aria-label="Ver el VS de Nova contra Pixel">Ver VS</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section
       id="como-funciona"
       class="content-section"
       aria-labelledby="how-title"
     >
       <div class="section-header">
-        <h2 id="how-title">Cómo funciona un VS</h2>
+        <h2 id="how-title">Cómo funciona un Versus (VS)</h2>
       </div>
 
       <ol class="steps">
