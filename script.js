@@ -10,6 +10,7 @@ const messages = document.getElementById("messages");
 const status = document.getElementById("status");
 const roomTitle = document.getElementById("chat-title");
 const roomMode = document.getElementById("room-mode");
+const matchButtons = document.querySelectorAll(".watch-match");
 
 const artistOne = document.getElementById("artist-one");
 const roleOne = document.getElementById("role-one");
@@ -126,10 +127,11 @@ function renderRoom(format, firstArtist, secondArtist) {
   addMessage("Creatstudio", `Reto: ${format.prompt}`);
 }
 
-function watchRoom() {
+function watchRoom(formatKey = formatSelect.value) {
   currentMatch = null;
+  formatSelect.value = formatKey;
 
-  const format = formats[formatSelect.value];
+  const format = formats[formatKey];
   const [firstArtist, secondArtist] = format.profiles;
 
   renderRoom(format, firstArtist, secondArtist);
@@ -138,8 +140,17 @@ function watchRoom() {
   addMessage(secondArtist.name, format.preview[1]);
   addMessage(firstArtist.name, format.preview[2]);
 
-  status.textContent = "Estás viendo un encuentro de ejemplo.";
+  status.textContent = `Estás viendo el VS de ${firstArtist.name} contra ${secondArtist.name}.`;
+  matchButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.format === formatKey));
+  });
 }
+
+matchButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    watchRoom(button.dataset.format);
+  });
+});
 
 joinForm.addEventListener("submit", (event) => {
   event.preventDefault();
